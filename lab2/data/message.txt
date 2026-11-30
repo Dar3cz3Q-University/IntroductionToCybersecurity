@@ -1,0 +1,1 @@
+Szyfr Vernama jest bezpieczny tylko wtedy, gdy klucz jest prawdziwie losowy, tak długi jak wiadomość i użyty jeden raz.
