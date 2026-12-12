@@ -18,7 +18,6 @@ class Lab2Application:
         self.generator = BlumBlumShub.with_random_primes(prime_bits)
         self.encryptor = VernamBbsEncryptor(self.generator)
 
-        # TODO: Check how this works
         self.experiment = RandomnessExperiment(
             self.generator,
             tests=[MonobitTest(), BlockFrequencyTest(), RunsTest(), LongestRunOfOnesTest(), SerialTest()],
@@ -26,7 +25,6 @@ class Lab2Application:
             stream_length=stream_length,
         )
 
-        # TODO: Check
         self.report = ConsoleReport()
 
     def run(self) -> None:
