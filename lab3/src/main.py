@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from rsa import block_to_int, generate_keypair, int_to_block, split_into_blocks, validate_ascii
+from rsa import block_to_int, decrypt, encrypt, generate_keypair, int_to_block, split_into_blocks, validate_ascii
 
 MESSAGE_PATH = Path(__file__).resolve().parent.parent / "data" / "message.txt"
 KEY_BITS = 2048
@@ -18,10 +18,17 @@ def main() -> None:
     blocks = split_into_blocks(message)
     print(f"Message length: {len(message)} chars, {len(blocks)} blocks\n")
 
-    for index, block in enumerate(blocks):
-        number = block_to_int(block)
-        assert int_to_block(number) == block
-        print(f"[{index:2}] {block!r:14} -> {number}")
+    plaintexts = [block_to_int(block) for block in blocks]
+    ciphertexts = [encrypt(m, key.e, key.n) for m in plaintexts]
+    decrypted = [int_to_block(decrypt(c, key.d, key.n)) for c in ciphertexts]
+
+    for index, (block, m, c, result) in enumerate(zip(blocks, plaintexts, ciphertexts, decrypted)):
+        status = "OK" if result == block else "MISMATCH"
+        print(f"[{index:2}] {block!r:14} m={m:<26} c={hex(c)[:18]}...  -> {result!r:14} {status}")
+
+    matches = sum(result == block for result, block in zip(decrypted, blocks))
+    print(f"\nVerification: {matches}/{len(blocks)} blocks match")
+    print(f"Decrypted message: {''.join(decrypted)}")
 
 
 if __name__ == "__main__":
