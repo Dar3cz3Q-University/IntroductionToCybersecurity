@@ -125,7 +125,7 @@ def print_extrapolation(fits: dict[str, dict], best: str) -> None:
         for name, fit in fits.items():
             with np.errstate(over="ignore"):
                 value = float(fit["func"](float(bits)))
-            text = format_duration(value) if value > 0 and np.isfinite(value) else ("overflow" if value > 0 else "<= 0")
+            text = format_duration(value) if value > 0 and np.isfinite(value) else ("> 1.8e+308 s (float overflow)" if value > 0 else "<= 0")
             cells.append(f"{text + (' *' if name == best else ''):>36}")
         print(f"{bits:>5}  " + "  ".join(cells))
     print("(* = best fit)\n")
@@ -171,7 +171,8 @@ def plot_fits(method: str, bits: np.ndarray, seconds: np.ndarray, fits: dict[str
     for name, fit in fits.items():
         ys = fit["func"](xs)
         mask = ys > 0
-        ax.plot(xs[mask], ys[mask], label=f"{name} (R2 log = {fit['log_r2']:.3f})")
+        log_r2 = "n/a (t <= 0)" if np.isnan(fit["log_r2"]) else f"{fit['log_r2']:.3f}"
+        ax.plot(xs[mask], ys[mask], label=f"{name} (R2 = {fit['r2']:.3f}, R2 log = {log_r2})")
     ax.axvline(bits.max(), color="gray", linestyle=":", linewidth=1, label="end of measured data")
     ax.set_yscale("log")
     ax.set_xlabel("key size (bits)")

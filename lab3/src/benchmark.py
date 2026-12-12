@@ -7,7 +7,7 @@ from rsa import generate_keypair
 RESULTS_PATH = Path(__file__).resolve().parent.parent / "data" / "factorization_results.csv"
 KEY_SIZES = [32, 40, 48, 56, 64, 72, 80, 88, 96, 128]
 MODULI_PER_SIZE = 3
-TIME_LIMIT = 60.0
+TIME_LIMIT = 300.0
 METHODS = [trial_division, pollard_rho]
 FIELDS = ["bits", "sample", "method", "status", "seconds", "iterations", "n", "p", "q"]
 
