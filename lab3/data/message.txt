@@ -1,0 +1,1 @@
+RSA is an asymmetric cryptosystem. Its security relies on the difficulty of factoring the product of two large prime numbers.
