@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from demos import demo_identical_blocks, demo_message_not_less_than_n
 from rsa import block_to_int, decrypt, encrypt, generate_keypair, int_to_block, split_into_blocks, validate_ascii
 
 MESSAGE_PATH = Path(__file__).resolve().parent.parent / "data" / "message.txt"
@@ -28,7 +29,10 @@ def main() -> None:
 
     matches = sum(result == block for result, block in zip(decrypted, blocks))
     print(f"\nVerification: {matches}/{len(blocks)} blocks match")
-    print(f"Decrypted message: {''.join(decrypted)}")
+    print(f"Decrypted message: {''.join(decrypted)}\n")
+
+    demo_message_not_less_than_n(blocks[0])
+    demo_identical_blocks(key)
 
 
 if __name__ == "__main__":
